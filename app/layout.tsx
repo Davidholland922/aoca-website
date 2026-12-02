@@ -24,17 +24,17 @@ const body = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Consulting Engineers in Portlaoise, Dublin & Manchester | AOCA",
+    default: "Consulting Engineers Ireland: Civil, Structural & Forensic | AOCA",
     template: `%s | ${site.shortName}`,
   },
   description:
-    "Civil, structural, insurance and forensic engineers since 1996. Offices in Portlaoise, Dublin and Manchester. 38 case studies, 9 areas of expertise.",
+    "AOCA Engineering Consultants: civil, structural, building envelope, façade, data centre, forensic and defect remediation engineers. Ireland and UK since 1996.",
   openGraph: {
     type: "website",
     siteName: site.name,
     title: `${site.name} | Consulting Engineers, Ireland & UK`,
     description:
-      "We turn vision into reality. Over 7,000 projects delivered since 1996 across Ireland, the UK and Europe.",
+      "Civil, structural, building envelope, façade, data centre and forensic engineers. Over 7,000 projects delivered since 1996 across Ireland, the UK and Europe.",
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },

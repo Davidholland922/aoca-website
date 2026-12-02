@@ -16,6 +16,7 @@ import PageHero from "@/components/PageHero";
 import ProjectCard from "@/components/ProjectCard";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
+import { landingTerms } from "@/lib/keywords";
 
 function faqJsonLd(faqs: Faq[]) {
   return {
@@ -71,6 +72,10 @@ export function ServiceLandingView({ l }: { l: ServiceLanding }) {
             "@id": `${site.url}/expertise/${l.slug}#service`,
             name: l.title,
             serviceType: l.title,
+            ...(landingTerms[l.slug]
+              ? { alternateName: landingTerms[l.slug], keywords: landingTerms[l.slug].join(", ") }
+              : {}),
+            category: "Engineering consultancy",
             description: l.metaDescription,
             url: `${site.url}/expertise/${l.slug}`,
             provider: { "@id": ORG_ID },

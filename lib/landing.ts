@@ -657,7 +657,7 @@ export const serviceLandings: ServiceLanding[] = [
     kind: "service",
     slug: "facade-engineering",
     title: "Façade engineers",
-    metaTitle: "Façade Engineers, Ireland & UK",
+    metaTitle: "Façade Engineers & Consultants, Ireland & UK",
     metaDescription:
       "Façade and roof engineering for data centre, pharmaceutical and mission-critical buildings: design, wind loads, fire and moisture review, inspection.",
     eyebrow: "Expertise / Façade engineering",
@@ -712,7 +712,7 @@ export const serviceLandings: ServiceLanding[] = [
     kind: "service",
     slug: "data-centre-engineering",
     title: "Data centre engineering",
-    metaTitle: "Data Centre Engineers, Ireland, UK & Europe",
+    metaTitle: "Data Centre Engineering Consultants, Ireland & Europe",
     metaDescription:
       "Structural and envelope engineering for data centres from 16 MW to 100 MW in Dublin, Wales, Sweden and Finland. Design, peer review and site auditing.",
     eyebrow: "Expertise / Data centres",
@@ -767,7 +767,7 @@ export const serviceLandings: ServiceLanding[] = [
     kind: "service",
     slug: "building-defect-remediation",
     title: "Building defect remediation engineers",
-    metaTitle: "Building Defect Remediation Engineers",
+    metaTitle: "Building Defect Remediation Engineers, Ireland & UK",
     metaDescription:
       "Investigation, design and management of building defect remediation: latent defects, apartment fire and structural defects, cladding and pyrite. Ireland and UK.",
     eyebrow: "Expertise / Defect remediation",

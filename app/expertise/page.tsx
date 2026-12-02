@@ -12,9 +12,9 @@ import CtaBand from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/expertise" },
-  title: "Engineering Expertise: Civil, Structural, Fire & Forensic",
+  title: "Civil, Structural, Envelope & Forensic Engineering Ireland",
   description:
-    "Civil engineering, structural engineering, insurance engineering, pyrite remediation and consulting engineering services from AOCA.",
+    "Civil, structural, building envelope, façade, data centre, forensic, fire safety, project management, building surveying and Assigned Certifier services.",
 };
 
 export default function ExpertisePage() {

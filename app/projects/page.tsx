@@ -10,9 +10,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
-  title: "Projects",
+  title: "Engineering Projects & Case Studies: Ireland, UK & Europe",
   description:
-    "Three decades of engineering consultancy across Ireland, the UK and Europe — explore AOCA projects by sector.",
+    "Engineering case studies from three decades in Ireland, the UK and Europe: data centres, life sciences, residential, education, infrastructure, commercial.",
 };
 
 export default function ProjectsPage() {

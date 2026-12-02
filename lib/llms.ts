@@ -3,6 +3,7 @@ import { insights } from "@/lib/insights";
 import { LANDING_LIVE, serviceLandings, countyLandings } from "@/lib/landing";
 import { officePlaces, servicesForProject } from "@/lib/seo";
 import { expertiseFaqs, companyFaqs } from "@/lib/faqs";
+import { serviceSeo, landingTerms } from "@/lib/keywords";
 
 /**
  * llms.txt: a plain-Markdown guide to the site for AI assistants and answer
@@ -14,12 +15,14 @@ import { expertiseFaqs, companyFaqs } from "@/lib/faqs";
  */
 const u = (path: string) => `${site.url}${path}`;
 const one = (t: string) => t.replace(/\s+/g, " ").trim();
+/** the other names a service is searched by, so an assistant can match a question to it */
+const aka = (terms?: string[]) => (terms?.length ? ` Also described as: ${terms.join(", ")}.` : "");
 
 function header() {
   return [
     `# ${site.name}`,
     "",
-    `> ${site.name} (legal name ${site.legalName}, known as AOCA) is an Irish multidisciplinary engineering consultancy founded in ${site.founded} in Portlaoise, Co. Laois. It provides civil and structural engineering, insurance and forensic engineering, fire safety and accessibility consultancy, building envelope engineering, building surveying, project and construction management, and Assigned Certifier and regulatory compliance services across Ireland, the UK and Europe.`,
+    `> ${site.name} (legal name ${site.legalName}, known as AOCA) is an Irish multidisciplinary engineering consultancy founded in ${site.founded} in Portlaoise, Co. Laois. It provides civil and structural engineering, insurance and forensic engineering, fire safety and accessibility consultancy, building envelope and façade engineering, data centre engineering, building defect remediation, building surveying, project and construction management, and Assigned Certifier and regulatory compliance services across Ireland, the UK and Europe. Its clients are developers, contractors, insurers, public bodies and building owners.`,
     "",
     "## Key facts",
     "",
@@ -49,13 +52,13 @@ export function llmsTxt() {
     ...header(),
     "## Expertise",
     "",
-    ...services.map((s) => `- [${s.title}](${u(`/expertise/${s.slug}`)}): ${one(s.short)}`),
+    ...services.map((s) => `- [${s.title}](${u(`/expertise/${s.slug}`)}): ${one(s.short)}${aka(serviceSeo[s.slug]?.terms)}`),
     "",
     ...(LANDING_LIVE
       ? [
           "## Specialist services",
           "",
-          ...serviceLandings.map((l) => `- [${l.title}](${u(`/expertise/${l.slug}`)}): ${one(l.metaDescription)}`),
+          ...serviceLandings.map((l) => `- [${l.title}](${u(`/expertise/${l.slug}`)}): ${one(l.metaDescription)}${aka(landingTerms[l.slug])}`),
           "",
           "## Areas served",
           "",

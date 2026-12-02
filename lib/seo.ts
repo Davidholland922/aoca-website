@@ -1,5 +1,7 @@
 import { site, offices, services, sectors, projects, projectServices, team, accreditations, type Project, type Service } from "@/lib/site";
 import type { Article } from "@/lib/insights";
+import { serviceSeo, firmKeywords } from "@/lib/keywords";
+import { LANDING_LIVE, serviceLandings } from "@/lib/landing";
 
 /**
  * Structured data and location helpers shared by the page routes.
@@ -184,7 +186,26 @@ export function orgJsonLd() {
         address: postalAddress(0),
         location: offices.map((_, i) => ({ "@id": `${site.url}/offices/${officePlaces[i]?.slug}#office` })),
         areaServed: ["Ireland", "United Kingdom", "Europe"],
-        knowsAbout: services.map((s) => s.title),
+        knowsAbout: [
+          ...new Set([
+            ...services.map((s) => s.title),
+            ...(LANDING_LIVE ? serviceLandings.map((l) => l.title.replace(/^./, (c) => c.toUpperCase())) : []),
+            ...firmKeywords,
+          ]),
+        ],
+        keywords: firmKeywords.join(", "),
+        // every service the firm offers, each pointing at its own page
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Engineering consultancy services",
+          itemListElement: [
+            ...services.map((s) => ({ slug: s.slug, name: s.title })),
+            ...(LANDING_LIVE ? serviceLandings.map((l) => ({ slug: l.slug, name: l.title.replace(/^./, (c) => c.toUpperCase()) })) : []),
+          ].map((x) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", "@id": `${site.url}/expertise/${x.slug}#service`, name: x.name, url: `${site.url}/expertise/${x.slug}` },
+          })),
+        },
         founder: { "@type": "Person", name: "Aidan O'Connell" },
         employee: team.map((m) => ({ "@id": personId(m.name) })),
         hasCredential: accreditations.map((name) => ({
@@ -208,7 +229,7 @@ export function orgJsonLd() {
           "https://www.google.com/maps?cid=13273417419359897270",
         ],
         description:
-          "Civil & structural engineering, insurance and forensic engineering, fire safety and building surveying consultants since 1996. Offices in Portlaoise, Dublin and Manchester.",
+          "Consulting engineers since 1996: civil and structural engineering, building envelope and façade engineering, data centre engineering, insurance and forensic engineering, building defect remediation, fire safety, building surveying, project management and Assigned Certifier services across Ireland, the UK and Europe.",
       },
       ...offices.map((_, i) => localBusinessJsonLd(i)).filter(Boolean),
       {
@@ -243,7 +264,17 @@ export function serviceJsonLd(s: Service) {
     "@id": `${site.url}/expertise/${s.slug}#service`,
     name: s.title,
     serviceType: s.title,
+    ...(serviceSeo[s.slug]
+      ? { alternateName: serviceSeo[s.slug].terms, keywords: serviceSeo[s.slug].terms.join(", ") }
+      : {}),
+    category: "Engineering consultancy",
     description: s.short,
+    // the individual services listed on the page
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: s.title,
+      itemListElement: s.highlights.map((h) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: h } })),
+    },
     url: `${site.url}/expertise/${s.slug}`,
     image: `${site.url}${s.image}`,
     provider: { "@id": ORG_ID },

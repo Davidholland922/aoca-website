@@ -11,24 +11,12 @@ import FscShowcase from "@/components/FscShowcase";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import ProjectCard from "@/components/ProjectCard";
-import { projectsForService, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { projectsForService, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, fitTitle, clip } from "@/lib/seo";
+import { serviceSeo } from "@/lib/keywords";
 import { expertiseFaqs } from "@/lib/faqs";
 import FaqList from "@/components/FaqList";
 import { serviceLandings, getServiceLanding, LANDING_LIVE } from "@/lib/landing";
 import { ServiceLandingView } from "@/components/LandingPage";
-
-/** search-led page titles: what people type, plus where we are */
-const SEO_LABEL: Record<string, string> = {
-  "structural-engineering": "Structural Engineers",
-  "civil-engineering": "Civil Engineers",
-  "insurance-forensic-engineering": "Insurance & Forensic Engineers",
-  "fire-safety-disability-access": "Fire Safety Consultants",
-  "building-surveying": "Building Surveyors",
-  "assigned-certifier": "Assigned Certifier",
-  "project-construction-management": "Project & Construction Management",
-  "consulting-engineering": "Consulting Engineers",
-  "building-envelope-engineering": "Building Envelope & Façade Engineers",
-};
 
 export function generateStaticParams() {
   // client-written expertise pages plus the search landing pages beside them
@@ -53,13 +41,11 @@ export async function generateMetadata({
       robots: LANDING_LIVE ? { index: true, follow: true } : { index: false, follow: false },
     };
   }
-  const label = SEO_LABEL[service.slug] ?? service.title;
-  const short = service.short.length > 105 ? service.short.slice(0, service.short.lastIndexOf(" ", 105)) + "." : service.short;
-  // keep the whole title inside a search result (about 65 characters)
-  const place = `${label}, Portlaoise, Dublin & UK | AOCA`.length <= 65 ? "Portlaoise, Dublin & UK" : "Ireland & UK";
+  // search wording lives in lib/keywords; the client's own copy is the fallback
+  const seo = serviceSeo[service.slug];
   return {
-    title: `${label}, ${place}`,
-    description: `${short} AOCA, Portlaoise, Dublin and Manchester.`,
+    title: seo ? fitTitle(seo.title) : service.title,
+    description: seo?.description ?? clip(service.short, 158),
     alternates: { canonical: `/expertise/${service.slug}` },
     openGraph: { images: [service.image] },
   };

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { sectors, projects, services, getSector } from "@/lib/site";
-import { breadcrumbJsonLd, servicesForProject } from "@/lib/seo";
+import { breadcrumbJsonLd, servicesForProject, clip } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import ProjectCard from "@/components/ProjectCard";
@@ -19,6 +19,12 @@ export function generateStaticParams() {
   return sectors.map((s) => ({ slug: s.slug }));
 }
 
+/** search-led titles where the sector name alone undersells what is inside */
+const SECTOR_TITLE: Record<string, string> = {
+  "industrial-data-centres": "Data Centre & Industrial Engineering Projects",
+  "life-sciences-healthcare": "Pharmaceutical, Life Sciences & Healthcare Projects",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -28,8 +34,8 @@ export async function generateMetadata({
   if (!sector) return {};
   const count = projects.filter((p) => p.sector === sector.slug).length;
   return {
-    title: `${sector.title} Engineering Projects`,
-    description: `${count} ${sector.title.toLowerCase()} project${count === 1 ? "" : "s"} by AOCA, consulting engineers in Ireland and the UK. ${sector.blurb}`.slice(0, 158),
+    title: SECTOR_TITLE[sector.slug] ?? `${sector.title} Engineering Projects`,
+    description: clip(`${count} ${sector.title.toLowerCase()} project${count === 1 ? "" : "s"} by AOCA, consulting engineers in Ireland and the UK. ${sector.blurb}`, 158),
     alternates: { canonical: `/projects/sector/${sector.slug}` },
     openGraph: { images: [sector.image] },
   };
