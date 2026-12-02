@@ -64,7 +64,7 @@ export default async function ArticlePage({
         }
         title={article.title}
         image={article.image}
-        imageAlt=""
+        imageAlt={article.title}
         compact
       />
 

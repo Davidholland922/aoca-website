@@ -9,7 +9,7 @@ import PageHero from "@/components/PageHero";
 import ApplyButton from "@/components/ApplyButton";
 import ApplyForm from "@/components/ApplyForm";
 import JsonLd from "@/components/JsonLd";
-import { jobPostingJsonLd } from "@/lib/seo";
+import { jobPostingJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
@@ -39,6 +39,7 @@ const perks = [
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Careers", path: "/careers" }])} />
       <PageHero
         eyebrow="Careers"
         title="Build the built environment with us."

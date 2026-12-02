@@ -5,6 +5,8 @@ import { officePlaces } from "@/lib/seo";
 import { LANDING_LIVE, serviceLandings, countyLandings } from "@/lib/landing";
 
 const LAUNCH = new Date("2026-10-04");
+/** when search titles, descriptions and structured data were last revised */
+const SEO_REVISED = new Date("2026-12-02");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (
@@ -20,9 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    page("", 1, "weekly"),
-    page("/expertise", 0.9, "monthly"),
-    page("/projects", 0.9, "weekly"),
+    page("", 1, "weekly", SEO_REVISED),
+    page("/expertise", 0.9, "monthly", SEO_REVISED),
+    page("/projects", 0.9, "weekly", SEO_REVISED),
     page("/company", 0.7, "monthly"),
     page("/history", 0.5, "yearly"),
     page("/culture", 0.5, "yearly"),
@@ -32,9 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/contact", 0.8, "yearly"),
     page("/privacy", 0.2, "yearly"),
     ...officePlaces.map((o) => page(`/offices/${o.slug}`, 0.8, "monthly")),
-    ...services.map((s) => withImages(page(`/expertise/${s.slug}`, 0.9, "monthly"), [s.image, ...s.sections.map((x) => x.image), ...s.gallery])),
-    ...sectors.map((s) => page(`/projects/sector/${s.slug}`, 0.7, "weekly")),
-    ...(LANDING_LIVE ? serviceLandings.map((l) => page(`/expertise/${l.slug}`, 0.8, "monthly", new Date("2026-10-05"))) : []),
+    ...services.map((s) => withImages(page(`/expertise/${s.slug}`, 0.9, "monthly", SEO_REVISED), [s.image, ...s.sections.map((x) => x.image), ...s.gallery])),
+    ...sectors.map((s) => page(`/projects/sector/${s.slug}`, 0.7, "weekly", SEO_REVISED)),
+    ...(LANDING_LIVE ? serviceLandings.map((l) => page(`/expertise/${l.slug}`, 0.8, "monthly", SEO_REVISED)) : []),
     ...(LANDING_LIVE ? countyLandings.map((l) => page(`/areas/${l.slug}`, 0.7, "monthly", new Date("2026-10-05"))) : []),
     ...projects.map((p) => withImages(page(`/projects/${p.slug}`, 0.6, "monthly"), [p.hero, p.thumb, ...p.gallery])),
     ...insights.map((a) =>

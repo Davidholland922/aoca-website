@@ -174,6 +174,8 @@ export const landingTerms: Record<string, string[]> = {
     "data centre structural engineering",
     "data centre envelope engineering",
     "data centre design consultancy",
+    "data centre design consultants",
+    "data centre consultants",
     "mission-critical building engineering",
   ],
   "building-defect-remediation": [
@@ -188,13 +190,15 @@ export const landingTerms: Record<string, string[]> = {
   "latent-defects": ["latent defects engineer", "latent defect investigation", "latent defects insurance inspections", "technical audits"],
   "apartment-defects-remediation": ["apartment defects remediation", "apartment defects engineer", "fire safety defects in apartments", "Interim Remediation Scheme"],
   "pyrite-defective-blocks": ["pyrite testing", "pyrite remediation", "defective concrete blocks", "I.S. 465 assessment", "mica and pyrite engineer"],
-  "subsidence-engineering": ["subsidence engineer", "subsidence investigation", "subsidence repair design", "subsidence survey", "subsidence report"],
+  "subsidence-engineering": ["subsidence engineer", "subsidence engineers", "subsidence survey", "subsidence surveyor", "subsidence investigation", "subsidence specialists", "subsidence repair", "subsidence repair design", "subsidence report", "commercial subsidence", "subsidence monitoring"],
   "structural-reports-insurance-claims": ["insurance claims engineer", "engineer's report for insurance claim", "causation report", "structural report for insurers"],
   "assigned-certifier-bcar": ["assigned certifier", "BCAR", "BCMS lodgement", "certificate of compliance on completion"],
   "fire-safety-certificates": ["fire safety certificate", "disability access certificate", "DAC application", "fire risk assessment"],
   "structural-engineers-dublin": ["structural engineers Dublin", "structural engineering Dublin", "civil engineers Dublin", "consulting engineers Dublin"],
   "fire-safety-consultants-dublin": ["fire safety consultants Dublin", "fire consultants Dublin", "fire engineer Dublin"],
   "pre-purchase-structural-survey": ["structural survey", "pre-purchase structural survey", "engineer's report before buying"],
+  "structural-condition-surveys": ["structural condition survey", "building condition survey", "condition survey", "structural condition assessment", "structural assessment", "property condition survey", "commercial building survey"],
+  "expert-witness-engineers": ["expert witness engineer", "engineering expert witness", "structural engineer expert witness", "construction expert witness", "forensic engineer expert witness", "expert witness report"],
 };
 
 /** what the firm is known for, in search wording, for the organisation record */
@@ -219,4 +223,5 @@ export const firmKeywords = [
   "pyrite remediation",
   "subsidence engineering",
   "expert witness",
+  "structural condition surveys",
 ];

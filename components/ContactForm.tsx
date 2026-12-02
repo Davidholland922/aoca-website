@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Script from "next/script";
 import { Send, CheckCircle2 } from "lucide-react";
+import { track } from "@vercel/analytics";
 
 /**
  * Sends enquiries straight from the visitor's browser to Web3Forms, using
@@ -140,6 +141,11 @@ export default function ContactForm({
         void record(true);
         setStatus("sent");
         window.gtag?.("event", "generate_lead", { method: "contact_form" });
+        try {
+          track("enquiry_sent", { page: location.pathname });
+        } catch {
+          /* analytics must never break the form */
+        }
         return;
       }
 

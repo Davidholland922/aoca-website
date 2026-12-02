@@ -18,7 +18,7 @@ import SectionHeading from "@/components/SectionHeading";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
-import { leadershipJsonLd, faqJsonLd } from "@/lib/seo";
+import { leadershipJsonLd, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { companyFaqs } from "@/lib/faqs";
 import FaqList from "@/components/FaqList";
 
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
 export default function CompanyPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Company", path: "/company" }])} />
       <JsonLd data={[leadershipJsonLd(), faqJsonLd(companyFaqs)]} />
       <PageHero
         eyebrow="Company"

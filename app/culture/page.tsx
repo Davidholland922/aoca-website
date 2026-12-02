@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 export default function CulturePage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Culture", path: "/culture" }])} />
       <PageHero
         eyebrow="Our culture"
         title={cultureText.heroTitle}

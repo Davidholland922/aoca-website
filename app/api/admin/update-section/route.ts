@@ -21,7 +21,10 @@ function bulletList(v: string[] | string | undefined) {
 }
 
 function telHref(phone: string) {
-  const digits = phone.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+  // "+353 (0)57 866 3244" must dial as +353578663244: the bracketed trunk
+  // zero is dropped after a country code, or many mobile networks reject it
+  const intl = /^\s*\+/.test(phone) ? phone.replace(/\(0\)/g, "") : phone;
+  const digits = intl.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
   return `tel:${digits}`;
 }
 

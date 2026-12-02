@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import Reveal from "@/components/Reveal";
@@ -69,6 +71,7 @@ const sections: { title: string; body: string[] }[] = [
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Privacy Policy", path: "/privacy" }])} />
       <section className="blueprint bg-navy-950 pb-16 pt-40">
         <div className="container-site">
           <p className="eyebrow">{site.name}</p>

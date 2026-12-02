@@ -62,9 +62,9 @@ export const serviceLandings: ServiceLanding[] = [
     kind: "service",
     slug: "subsidence-engineering",
     title: "Subsidence engineers",
-    metaTitle: "Subsidence Engineers Ireland",
+    metaTitle: "Subsidence Engineers Ireland: Surveys & Repair Design",
     metaDescription:
-      "Subsidence investigation, monitoring, repair design and certification across Ireland. Independent engineers' reports insurers act on. Portlaoise and Dublin.",
+      "Subsidence surveys, investigation, monitoring and repair design for homes, commercial and public buildings across Ireland. Independent engineers' reports.",
     eyebrow: "Expertise / Subsidence",
     lead: "Finding the true cause of movement, assessing the damage, and setting out the repair. Reports that insurers, loss adjusters and homeowners can act on.",
     image: "/images/2026-08-pamela-on-site.jpg",
@@ -828,6 +828,114 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     panel: { title: "Instruct AOCA", lines: ["Over 1,000 homes remediated under the Liberty LDI programme.", "£200m of UK remediation managed from Manchester.", "Ireland and the UK."] },
     counties: ["Dublin", "All Ireland", "Manchester and the UK"],
+  },
+  {
+    kind: "service",
+    slug: "structural-condition-surveys",
+    title: "Structural condition surveys",
+    metaTitle: "Structural & Building Condition Surveys, Ireland",
+    metaDescription:
+      "Structural condition surveys and assessments of existing buildings: defects, deterioration and structural risk, with clear recommendations for repair.",
+    eyebrow: "Expertise / Condition surveys",
+    lead: "A detailed evaluation of the condition, integrity and performance of an existing building or structure, with clear recommendations for what to do next.",
+    image: "/images/structural-condition.jpg",
+    intro: [
+      "Our Structural Condition Assessments provide a detailed evaluation of the condition, integrity and performance of existing buildings and structures. We identify defects, deterioration and potential structural risks, and provide clear recommendations for repair, remediation or further investigation, helping clients make informed decisions, maintain safety and compliance, and extend the service life of their assets.",
+      "AOCA provides structural design and inspection services across the commercial, industrial, residential and community sectors, in Ireland, the UK and Europe. A condition survey draws on the same engineers who design and remediate buildings, so the report is written by people who know how the structure was meant to work.",
+    ],
+    sections: [
+      {
+        heading: "What the survey covers",
+        body: [
+          "The process starts with a site visit by our experienced engineers. They assess the building from the roof to the foundations, with the focus on structural integrity: how the structure is carrying its loads, where it has moved or deteriorated, and whether what they see is historic or still progressing.",
+        ],
+      },
+      {
+        heading: "The report",
+        body: [
+          "Following the inspection we compile a detailed report setting out any issues found, with photographs and recommendations for rectification. It gives a clear picture of the building's current structural health and a roadmap for future maintenance, and it says plainly where repair, remediation or further investigation is needed.",
+        ],
+      },
+      {
+        heading: "Survey technology",
+        body: [
+          "We use digital surveying technologies to capture accurate building data, improving condition assessment, measurement and documentation. Drone surveys give safe, efficient access to roofs, façades and difficult locations. Thermal imaging is used to investigate heat loss, insulation defects, thermal bridging, moisture patterns and building envelope performance, and targeted damp and moisture surveys identify causes and appropriate remedial solutions.",
+        ],
+      },
+      {
+        heading: "From survey to repair",
+        body: [
+          "Where a survey identifies a defect, the same practice can take it further. Our team has extensive experience assessing and remediating damaged or defective buildings, including pyrite-affected homes, fire-damaged structures, flood-impacted properties and subsidence cases, and we provide technical due diligence and design review where a building is being bought, sold or altered.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What do I receive after a condition survey?", a: "A written report with photographs that sets out the issues found and gives recommendations for repair, remediation or further investigation." },
+      { q: "Do you survey commercial and industrial buildings?", a: "Yes. AOCA provides structural design and inspection services across the commercial, industrial, residential and community sectors." },
+      { q: "Can you design the repair if the survey finds a problem?", a: "Yes. Our engineers assess and remediate damaged or defective buildings, so the practice that reports the defect can also design and oversee the repair." },
+      { q: "Do you use drones or thermal imaging?", a: "Yes, where they help. Drone surveys give safe access to roofs and façades, and thermal imaging is used to investigate heat loss, moisture patterns and envelope performance." },
+    ],
+    related: [
+      { slug: "structural-engineering", title: "Structural Engineering" },
+      { slug: "building-surveying", title: "Building Surveying" },
+      { slug: "pre-purchase-structural-survey", title: "Pre-Purchase Structural Survey" },
+    ],
+    articles: [
+      { slug: "why-structural-condition-survey-is-necessary", title: "Why do I need a structural condition survey?" },
+      { slug: "when-to-worry-about-cracks-in-home", title: "When Should I Worry About Cracks in My Home?" },
+    ],
+    panel: { title: "Instruct AOCA", lines: ["Structural condition surveys and assessments.", "A written report with photographs and recommendations.", "Offices in Ireland and the UK."] },
+    counties: IE,
+  },
+  {
+    kind: "service",
+    slug: "expert-witness-engineers",
+    title: "Expert witness engineers",
+    metaTitle: "Expert Witness Engineers, Ireland & UK",
+    metaDescription:
+      "Chartered engineers acting as expert witnesses in engineering and construction disputes: subsidence, structural failure, defects and insurance claims.",
+    eyebrow: "Expertise / Expert witness",
+    lead: "Clear, objective and practical technical evidence from chartered engineers with years of direct project experience.",
+    image: "/images/2026-08-philip-and-brian-edit.jpg",
+    intro: [
+      "We regularly provide expert witness services, drawing on years of direct project experience. From subsidence and structural failures to insurance claims and dispute resolution, our engineers offer clear, objective and practical technical evidence that reflects real-world engineering challenges and solutions.",
+      "Senior engineers at AOCA, each a Chartered Engineer and Fellow of Engineers Ireland with over 25 years' experience in civil and structural engineering, act as expert witnesses on structural defects, insurance-related claims, and engineering and construction disputes.",
+    ],
+    sections: [
+      {
+        heading: "Matters we give evidence on",
+        body: [
+          "Subsidence and structural failures; structural, fire, flood and storm damage; latent defects in residential and commercial buildings; pyrite and defective materials; and insurance claims where the cause of damage or the scope of repair is in dispute.",
+        ],
+      },
+      {
+        heading: "Evidence grounded in practice",
+        body: [
+          "AOCA carries out several hundred insurance-related inspections every year, delivering clear, objective and technically robust reports for insurers, loss adjusters, legal teams and private clients. The practice has over 30 years of latent defect investigation and remediation experience in Ireland and the UK, was the sole engineering consultant for Liberty Syndicates and their Premier Guarantee LDI policy across more than 1,000 homes, and has managed over £200m of latent defect remediation projects from its UK office.",
+          "That matters in a dispute. An opinion on how a building failed carries more weight from engineers who investigate and repair failures as their daily work.",
+        ],
+      },
+      {
+        heading: "Investigation and report",
+        body: [
+          "An instruction starts with the documents and, where the building is still available, an inspection. Where the cause is not clear from the inspection, our investigations may include trial holes, drainage surveys, monitoring and specialist testing. The report sets out what was found, the cause, and the engineering opinion, in language a non-engineer can follow.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What kinds of dispute do you act in?", a: "Subsidence and structural failures, structural defects, latent defects, insurance-related claims, and engineering and construction disputes." },
+      { q: "Who are your expert witnesses?", a: "Senior engineers at AOCA: Chartered Engineers and Fellows of Engineers Ireland, each with over 25 years' experience in civil and structural engineering." },
+      { q: "Who instructs you?", a: "Insurers, loss adjusters, legal teams and private clients." },
+      { q: "Do you act in the UK as well as Ireland?", a: "Yes. AOCA has offices in Ireland and the UK and has practised in both for decades." },
+    ],
+    related: [
+      { slug: "consulting-engineering", title: "Consulting Engineering" },
+      { slug: "insurance-forensic-engineering", title: "Insurance & Forensic Engineering" },
+      { slug: "latent-defects", title: "Latent Defects" },
+      { slug: "structural-reports-insurance-claims", title: "Structural Reports for Insurance Claims" },
+    ],
+    panel: { title: "Instruct AOCA", lines: ["Chartered Engineers and Fellows of Engineers Ireland.", "Several hundred insurance-related inspections a year.", "Ireland and the UK."] },
+    counties: ["Dublin", "All Ireland", "The UK"],
   },
 ];
 

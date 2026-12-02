@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 export default function HistoryPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "History", path: "/history" }])} />
       <PageHero
         eyebrow="Our history"
         title="Reeling in the years."

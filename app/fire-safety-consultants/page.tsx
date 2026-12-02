@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check, Flame, MapPin, Phone } from "lucide-react";
@@ -88,6 +90,7 @@ const offices = [
 export default function FireSafetyConsultantsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Fire Safety Consultants", path: "/fire-safety-consultants" }])} />
       {/* ---------- hero ---------- */}
       <section className="blueprint relative overflow-hidden bg-navy-950 pb-16 pt-32 sm:pb-24 sm:pt-40">
         <div

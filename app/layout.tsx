@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import TrackClicks from "@/components/TrackClicks";
 import { site } from "@/lib/site";
 import { orgJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -64,6 +65,7 @@ export default function RootLayout({
         <Footer />
         <Analytics />
         <CookieConsent />
+        <TrackClicks />
       </body>
     </html>
   );

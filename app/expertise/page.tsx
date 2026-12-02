@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export default function ExpertisePage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Expertise", path: "/expertise" }])} />
       <PageHero
         eyebrow="Expertise"
         title="Broad expertise. Singular focus."
