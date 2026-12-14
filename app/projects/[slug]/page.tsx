@@ -17,6 +17,7 @@ import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import { projectJsonLd, breadcrumbJsonLd, projectTitle, projectDescription, videoJsonLd } from "@/lib/seo";
 import SectionVideo from "@/components/SectionVideo";
+import { areaForLocation } from "@/lib/landing";
 import ProjectGallery from "@/components/ProjectGallery";
 
 export function generateStaticParams() {
@@ -47,6 +48,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const sector = getSector(project.sector);
+  const area = areaForLocation(project.location);
   const servicesForProject =
     project.servicesProvided?.length
       ? project.servicesProvided
@@ -220,6 +222,11 @@ export default async function ProjectPage({
                         <dt className="text-navy-500">Location</dt>
                         <dd className="text-right font-medium text-navy-900">
                           {project.location}
+                          {area && (
+                            <Link href={area.href} className="mt-1 block text-xs font-semibold text-brand underline-offset-2 hover:underline">
+                              {area.label}
+                            </Link>
+                          )}
                         </dd>
                       </div>
                     )}

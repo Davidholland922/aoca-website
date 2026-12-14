@@ -1138,3 +1138,12 @@ export function landingsForArticle(text: string, limit = 3): ServiceLanding[] {
   }
   return out;
 }
+
+/** The area page a project location belongs to, for linking a project to its county. */
+export function areaForLocation(location?: string): { href: string; label: string } | null {
+  if (!location || !LANDING_LIVE) return null;
+  const c = countyLandings.find((l) => new RegExp(`\\b${l.county}\\b`, "i").test(location));
+  if (c) return { href: `/areas/${c.slug}`, label: `Engineers in ${c.county}` };
+  if (/\bDublin\b/i.test(location)) return { href: "/expertise/structural-engineers-dublin", label: "Engineers in Dublin" };
+  return null;
+}

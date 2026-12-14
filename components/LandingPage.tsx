@@ -256,7 +256,7 @@ export function CountyLandingView({ l }: { l: CountyLanding }) {
           },
           faqJsonLd(l.faqs),
           breadcrumbJsonLd([
-            { name: "Areas", path: "/contact" },
+            { name: "Areas", path: "/areas" },
             { name: l.county, path: `/areas/${l.slug}` },
           ]),
         ]}
@@ -265,7 +265,7 @@ export function CountyLandingView({ l }: { l: CountyLanding }) {
       <PageHero
         eyebrow={
           <>
-            <Link href="/contact" className="hover:text-brand-light">
+            <Link href="/areas" className="hover:text-brand-light">
               Areas
             </Link>{" "}
             / {l.county}
@@ -352,6 +352,27 @@ export function CountyLandingView({ l }: { l: CountyLanding }) {
                     </Link>
                   </li>
                 ))}
+              </ul>
+            </Reveal>
+
+            <Reveal>
+              <h2 className="mt-14 text-2xl font-semibold text-navy-900">Neighbouring counties</h2>
+              <div className="rule" />
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {countyLandings
+                  .filter((c) => c.slug !== l.slug)
+                  .map((c) => (
+                    <li key={c.slug}>
+                      <Link href={`/areas/${c.slug}`} className="block border border-navy-200 px-3 py-1.5 text-sm font-medium text-navy-800 transition-colors hover:border-navy-800 hover:text-brand">
+                        Engineers in {c.county}
+                      </Link>
+                    </li>
+                  ))}
+                <li>
+                  <Link href="/expertise/structural-engineers-dublin" className="block border border-navy-200 px-3 py-1.5 text-sm font-medium text-navy-800 transition-colors hover:border-navy-800 hover:text-brand">
+                    Engineers in Dublin
+                  </Link>
+                </li>
               </ul>
             </Reveal>
 

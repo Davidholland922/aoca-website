@@ -115,6 +115,10 @@ export default function Footer() {
             <Link href="/privacy" className="transition-colors hover:text-white">
               Privacy
             </Link>
+            {" · "}
+            <Link href="/areas" className="transition-colors hover:text-white">
+              Areas we cover
+            </Link>
           </p>
           <p className="uppercase tracking-wider">
             Consulting Engineers · Portlaoise · Dublin · Manchester

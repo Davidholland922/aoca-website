@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.map((s) => withImages(page(`/expertise/${s.slug}`, 0.9, "monthly", SEO_REVISED), [s.image, ...s.sections.map((x) => x.image), ...s.gallery])),
     ...sectors.map((s) => page(`/projects/sector/${s.slug}`, 0.7, "weekly", SEO_REVISED)),
     ...(LANDING_LIVE ? serviceLandings.map((l) => page(`/expertise/${l.slug}`, 0.8, "monthly", SEO_REVISED)) : []),
+    ...(LANDING_LIVE ? [page("/areas", 0.7, "monthly", new Date("2026-12-14"))] : []),
     ...(LANDING_LIVE ? countyLandings.map((l) => page(`/areas/${l.slug}`, 0.7, "monthly", new Date("2026-10-05"))) : []),
     ...projects.map((p) => withImages(page(`/projects/${p.slug}`, 0.6, "monthly"), [p.hero, p.thumb, ...p.gallery])),
     ...insights.map((a) =>
